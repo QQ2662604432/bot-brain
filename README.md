@@ -85,3 +85,33 @@ python3 tests_retry.py                     # 假 bus：重试 ≤8 轮 + 不信 
 - 技能库只统计成功率，还没把成功的 op 序列沉淀成宏。
 - 多任务排队：一次一个 `--goal`；常驻监听聊天改目标还没接（`brain.py` 里已有事件队列）。
 - 快照依赖 mod 新字段（`food/armor/day_time/los/watching`）；缺字段时写 `?` 或省略，不崩。
+
+## 改成你自己的环境
+
+> 项目还在测试阶段，模块划分、op 名和字段都可能变。
+
+| 要改什么 | 怎么改 | 默认 |
+|---|---|---|
+| LLM 端点 | `BOT_BRAIN_BASE_URL` | 读 `~/.hermes/config.yaml` 的 `model.base_url` |
+| LLM key | `BOT_BRAIN_API_KEY` | 读 config / `~/.hermes/.env` |
+| LLM 模型 | `BOT_BRAIN_MODEL` | `auto/deepseek-flash` |
+| venv | `BOT_VENV_PY` | `/home/chiba/shelf/tools/bot-mcp/.venv/bin/python` |
+| 本地隧道口 | `BOT_SOCK` | `/tmp/bot-mcp.sock` |
+| 远程 socket | `BOT_REMOTE_SOCK` | `/tmp/baritone-ctl.sock` |
+| SSH 目标 | `BOT_SSH_TARGET` | `bot-host`（`~/.ssh/config` 里的别名） |
+
+### 本地跑（不用 SSH 隧道）
+
+现在 `bus.py` 的 `_open()`（约第 90 行）**无条件**调 `_ensure_tunnel()`，也就是一定要有
+bot-mcp 的 SSH 隧道。客户端和大脑都在本机的话，改两处：
+
+1. `bus.py` 的 `_open()` 里跳过 `_ensure_tunnel()`
+2. `BOT_SOCK=/tmp/baritone-ctl.sock`（直接指向 mod 的 socket）
+
+这个"本地模式"开关还没做，现在只能手改。
+
+### 依赖
+
+`bus.py` 复用 `~/shelf/tools/bot-mcp/server.py` 的 `_ensure_tunnel`，需要 mcp 2.x（`MCPServer`）。
+`brain.py` 发现系统 python 没有 mcp 会自动 re-exec 到 `BOT_VENV_PY` 指的 venv。
+
