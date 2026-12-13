@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """tests_guard_live.py — 对真实世界验证硬拦截：家具原木（屋里那根）不许砍。"""
+import os
 import sys
-sys.path.insert(0, "/home/chiba/shelf/tools/bot-brain")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bus import Bus
 from executor import Executor
 import contract as C
 
-FURNITURE_LOG = (-104, 69, -113)   # 用户基地里的装饰原木（旁边全是箱子/工作台）
+FURNITURE_LOG = (0, 0, 0)   # 改成你自己基地里那根装饰原木的坐标（旁边全是箱子/工作台）
 
 b = Bus()
 ex = Executor(b, {"trees": []}, emit=lambda k, m: print("EMIT", k, m))

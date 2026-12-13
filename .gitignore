@@ -2,3 +2,12 @@ __pycache__/
 *.pyc
 memory.json
 *.log
+.venv/
+venv/
+*.egg-info/
+build/
+.gradle/
+libs/*.jar
+run/
+*.class
+.DS_Store

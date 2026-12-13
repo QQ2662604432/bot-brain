@@ -9,13 +9,13 @@ python3 brain.py --snapshot                # 只看一张态势快照（不花 L
 python3 brain.py --goal "看看周围" --no-llm # 纯规则模式（调试快环）
 python3 selftest.py                        # 离线自检：快照长度/分档/契约/去重/硬拦截
 python3 tests_retry.py                     # 假 bus：重试 ≤8 轮 + 不信 op 自报
-.venv 由 bot-mcp 提供，brain.py 会自动 re-exec 到 /home/chiba/shelf/tools/bot-mcp/.venv
+.venv 由 bot-mcp 提供，brain.py 会自动 re-exec 到 ~/shelf/tools/bot-mcp/.venv
 
 # 现场测试（要 bot 在线；直接 import 模块不会 re-exec，用 venv 的 python 跑）
-/home/chiba/shelf/tools/bot-mcp/.venv/bin/python tests_snapshot_live.py   # 真快照 ≤800 且 0 LLM
-/home/chiba/shelf/tools/bot-mcp/.venv/bin/python tests_guard_live.py      # 家具原木硬拦截
-/home/chiba/shelf/tools/bot-mcp/.venv/bin/python probe.py                 # 看了一眼：位置/时间/背包
-/home/chiba/shelf/tools/bot-mcp/.venv/bin/python probe_survey.py          # 看一眼 survey 找到哪棵树
+~/shelf/tools/bot-mcp/.venv/bin/python tests_snapshot_live.py   # 真快照 ≤800 且 0 LLM
+~/shelf/tools/bot-mcp/.venv/bin/python tests_guard_live.py      # 家具原木硬拦截
+~/shelf/tools/bot-mcp/.venv/bin/python probe.py                 # 看了一眼：位置/时间/背包
+~/shelf/tools/bot-mcp/.venv/bin/python probe_survey.py          # 看一眼 survey 找到哪棵树
 ```
 
 依赖：`bot-mcp/server.py` 的 SSH 隧道（`_ensure_tunnel`）与 socket 协议 777。
@@ -95,10 +95,14 @@ python3 tests_retry.py                     # 假 bus：重试 ≤8 轮 + 不信 
 | LLM 端点 | `BOT_BRAIN_BASE_URL` | 读 `~/.hermes/config.yaml` 的 `model.base_url` |
 | LLM key | `BOT_BRAIN_API_KEY` | 读 config / `~/.hermes/.env` |
 | LLM 模型 | `BOT_BRAIN_MODEL` | `auto/deepseek-flash` |
-| venv | `BOT_VENV_PY` | `/home/chiba/shelf/tools/bot-mcp/.venv/bin/python` |
+| venv | `BOT_VENV_PY` | `~/shelf/tools/bot-mcp/.venv/bin/python` |
 | 本地隧道口 | `BOT_SOCK` | `/tmp/bot-mcp.sock` |
 | 远程 socket | `BOT_REMOTE_SOCK` | `/tmp/baritone-ctl.sock` |
-| SSH 目标 | `BOT_SSH_TARGET` | `bot-host`（`~/.ssh/config` 里的别名） |
+| SSH 目标 | `BOT_SSH_TARGET` | `YOUR_SSH_HOST`（`~/.ssh/config` 里的别名，**这里填你自己的**） |
+| 自己在游戏里的名字 | `BOT_NAMES`（逗号分隔） | `YOUR_ACCOUNT` |
+
+> 仓库里的账号名、机器名、坐标一律是占位符（`YOUR_ACCOUNT` / `YOUR_SSH_HOST` /
+> `~/shelf/...`）。跑之前先按上表改成你自己的环境。
 
 ### 本地跑（不用 SSH 隧道）
 

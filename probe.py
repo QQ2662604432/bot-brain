@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-import sys, json, time
-sys.path.insert(0, "/home/chiba/shelf/tools/bot-brain")
+import os, sys, json, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bus import Bus
 b = Bus()
 st = b.state()

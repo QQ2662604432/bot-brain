@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tests_snapshot_live.py — 现场生成一张带完整分节的快照，验证 ≤800 字符且零 LLM。"""
-import sys, time
-sys.path.insert(0, "/home/chiba/shelf/tools/bot-brain")
+import os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brain import Brain
 
 b = Brain("去砍一棵树", no_llm=True, verbose=True)

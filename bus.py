@@ -18,13 +18,13 @@ import threading
 import time
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-BOT_MCP_DIR = os.environ.get("BOT_MCP_DIR", "/home/chiba/shelf/tools/bot-mcp")
+BOT_MCP_DIR = os.environ.get("BOT_MCP_DIR", os.path.expanduser("~/shelf/tools/bot-mcp"))
 if BOT_MCP_DIR not in sys.path:
     sys.path.insert(0, BOT_MCP_DIR)
 
 SOCK = os.environ.get("BOT_SOCK", "/tmp/bot-mcp.sock")
 REMOTE_SOCK = os.environ.get("BOT_REMOTE_SOCK", "/tmp/baritone-ctl.sock")
-SSH_TARGET = os.environ.get("BOT_SSH_TARGET", "bot-host")
+SSH_TARGET = os.environ.get("BOT_SSH_TARGET", "YOUR_SSH_HOST")
 TIMEOUT = float(os.environ.get("BOT_TIMEOUT", "40"))
 
 # mod 实现了的 op（见 Ops.java 的 switch）。不在表里的一律不发。

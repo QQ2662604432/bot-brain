@@ -11,7 +11,7 @@ import time
 import contract as C
 from executor import Executor
 
-SEED = (-50, 70, -50)
+SEED = (0, 70, 0)
 
 
 class FakeBus:

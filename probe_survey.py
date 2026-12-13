@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """probe_survey.py — 现场看一次 survey 的结果（不动手）。"""
-import sys, json, time
-sys.path.insert(0, "/home/chiba/shelf/tools/bot-brain")
+import os, sys, json, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bus import Bus
 from executor import Executor
 

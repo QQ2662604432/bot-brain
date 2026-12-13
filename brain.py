@@ -31,7 +31,9 @@ from replan import Reason, Replanner
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEMORY_PATH = os.path.join(HERE, "memory.json")
-BOT_NAMES = ("blackfubuki", "fubuki")
+# 自己在游戏里的名字（聊天里认出"叫自己"的话）。用 BOT_NAMES 环境变量覆盖，逗号分隔。
+BOT_NAMES = tuple(n.strip().lower() for n in
+                  os.environ.get("BOT_NAMES", "YOUR_ACCOUNT").split(",") if n.strip())
 
 
 def log(msg: str) -> None:
@@ -372,7 +374,8 @@ def main() -> int:
     try:
         import mcp  # noqa: F401
     except ImportError:
-        venv_py = os.environ.get("BOT_VENV_PY", "/home/chiba/shelf/tools/bot-mcp/.venv/bin/python")
+        venv_py = os.environ.get("BOT_VENV_PY",
+                                 os.path.expanduser("~/shelf/tools/bot-mcp/.venv/bin/python"))
         if os.path.exists(venv_py) and os.path.abspath(sys.executable) != os.path.abspath(venv_py):
             os.execv(venv_py, [venv_py, os.path.abspath(__file__)] + sys.argv[1:])
 

@@ -37,12 +37,12 @@ def fake_state(n=40, yaw=90.0):
 def test_snapshot():
     snap = S.Snapshotter()
     st = fake_state()
-    events = ["<fubuki> 别砍了先回来", "被箭射中 -4", "Skeleton 出现(右后 11.5格)",
+    events = ["<player> 别砍了先回来", "被箭射中 -4", "Skeleton 出现(右后 11.5格)",
               "Zombie 逼近到 4 格", "史莱姆靠近", "下雨了"]
     text = snap.build(task="chop_tree#3 stage=chopping progress=4/6 blocked=null",
                       state=st, events=events,
-                      memory={"trees": [[-75, 74, -127], [1, 2, 3]], "home": [-104, 64, -120],
-                              "zones": [[-104, 69, -113]]},
+                      memory={"trees": [[12, 74, -7], [1, 2, 3]], "home": [0, 64, 0],
+                              "zones": [[0, 69, 7]]},
                       skills={"fell_tree": {"ok": 8, "total": 10},
                               "goto": {"ok": 4, "total": 5}},
                       inventory_logs=6)
