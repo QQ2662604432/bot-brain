@@ -24,7 +24,7 @@ if BOT_MCP_DIR not in sys.path:
 
 SOCK = os.environ.get("BOT_SOCK", "/tmp/bot-mcp.sock")
 REMOTE_SOCK = os.environ.get("BOT_REMOTE_SOCK", "/tmp/baritone-ctl.sock")
-SSH_TARGET = os.environ.get("BOT_SSH_TARGET", "YOUR_SSH_HOST")
+SSH_TARGET = os.environ.get("BOT_SSH_TARGET", "bot-host")
 TIMEOUT = float(os.environ.get("BOT_TIMEOUT", "40"))
 
 # mod 实现了的 op（见 Ops.java 的 switch）。不在表里的一律不发。

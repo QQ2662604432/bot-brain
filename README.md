@@ -98,11 +98,11 @@ python3 tests_retry.py                     # 假 bus：重试 ≤8 轮 + 不信 
 | venv | `BOT_VENV_PY` | `~/shelf/tools/bot-mcp/.venv/bin/python` |
 | 本地隧道口 | `BOT_SOCK` | `/tmp/bot-mcp.sock` |
 | 远程 socket | `BOT_REMOTE_SOCK` | `/tmp/baritone-ctl.sock` |
-| SSH 目标 | `BOT_SSH_TARGET` | `YOUR_SSH_HOST`（`~/.ssh/config` 里的别名，**这里填你自己的**） |
-| 自己在游戏里的名字 | `BOT_NAMES`（逗号分隔） | `YOUR_ACCOUNT` |
+| SSH 目标 | `BOT_SSH_TARGET` | `bot-host`（`~/.ssh/config` 里的别名） |
+| 自己在游戏里的名字 | `BOT_NAMES`（逗号分隔） | `blackfubuki,fubuki` |
 
-> 仓库里的账号名、机器名、坐标一律是占位符（`YOUR_ACCOUNT` / `YOUR_SSH_HOST` /
-> `~/shelf/...`）。跑之前先按上表改成你自己的环境。
+> **仓库里没有 API key、令牌或真实服务器地址**。`bot-host` 是 `~/.ssh/config` 里的别名，
+> 真实地址不进仓库；换环境按上表改。
 
 ### 本地跑（不用 SSH 隧道）
 

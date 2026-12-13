@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MEMORY_PATH = os.path.join(HERE, "memory.json")
 # 自己在游戏里的名字（聊天里认出"叫自己"的话）。用 BOT_NAMES 环境变量覆盖，逗号分隔。
 BOT_NAMES = tuple(n.strip().lower() for n in
-                  os.environ.get("BOT_NAMES", "YOUR_ACCOUNT").split(",") if n.strip())
+                  os.environ.get("BOT_NAMES", "blackfubuki,fubuki").split(",") if n.strip())
 
 
 def log(msg: str) -> None:
